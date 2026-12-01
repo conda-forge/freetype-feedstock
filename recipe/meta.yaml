@@ -21,7 +21,7 @@ requirements:
     - cmake                # [win]
     - make                 # [not win]
     - ninja                # [win]
-    - pkg-config
+    - pkgconf
     - libtool              # [unix]
   host:
     - libpng
