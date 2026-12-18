@@ -1,3 +1,5 @@
+brotli:
+- '1.2'
 c_compiler:
 - vs
 c_compiler_version:
@@ -8,6 +10,8 @@ channel_sources:
 - conda-forge
 channel_targets:
 - conda-forge main
+libbrotlidec:
+- '1.2'
 libpng:
 - '1.6'
 target_platform:

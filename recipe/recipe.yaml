@@ -13,7 +13,7 @@ source:
   sha256: 9186627467a616d9a9e3e574748ac0c45fa77398e6364edef3041a8ba8d92f64
 
 build:
-  number: 1
+  number: 2
 
 outputs:
   - staging:
@@ -33,6 +33,14 @@ outputs:
       host:
         - libpng
         - zlib
+        # WOFF2 support; `brotli` provides the headers
+        - brotli
+        - libbrotlidec
+      ignore_run_exports:
+        by_name:
+          # libfreetype only links the decoder
+          - libbrotlienc
+          - libbrotlicommon
     build:
       script: build
 
@@ -102,6 +110,10 @@ outputs:
         script:
           - if: unix
             then: ${PREFIX}/bin/freetype-config --version
+          # WOFF2 support is compiled in
+          - if: unix
+            then: grep -q "^#define FT_CONFIG_OPTION_USE_BROTLI$" ${PREFIX}/include/freetype2/freetype/config/ftoption.h
+            else: findstr /R /C:"^#define FT_CONFIG_OPTION_USE_BROTLI$" %LIBRARY_INC%\freetype\config\ftoption.h
           # test pkg-config metadata is satisfied
           - pkg-config --print-errors freetype2
 

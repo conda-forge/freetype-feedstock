@@ -7,7 +7,7 @@ cp $BUILD_PREFIX/share/libtool/build-aux/config.* ./builds/unix
             --with-png=yes \
             --without-harfbuzz \
             --with-bzip2=no \
-            --with-brotli=no \
+            --with-brotli=yes \
             --enable-freetype-config \
             --disable-static
 

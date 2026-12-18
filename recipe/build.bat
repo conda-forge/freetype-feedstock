@@ -15,7 +15,7 @@ cmake %CMAKE_ARGS% -G"Ninja" ^
       -DFT_DISABLE_HARFBUZZ=TRUE ^
       -DFT_DISABLE_ZLIB=FALSE ^
       -DFT_DISABLE_PNG=FALSE ^
-      -DFT_DISABLE_BROTLI=TRUE ^
+      -DFT_REQUIRE_BROTLI=TRUE ^
       "%SRC_DIR:/=\\%"
 if errorlevel 1 exit 1
 
